@@ -1,0 +1,54 @@
+import py5
+import math
+
+class Player:
+    def __init__(self, x, y, size, color):
+        self.x = x
+        self.y = y
+        self.size = size
+        self.color = color
+        self.rot = 0
+    
+        pass
+
+    def render(self):
+        py5.push_matrix()
+        py5.translate(self.x, self.y)
+        py5.rotate(self.rot)
+        halfs = self.size / 2
+        py5.stroke(self.color, 255, 255)
+        py5.line(-halfs, halfs, 0, -halfs)
+        py5.line(0, -halfs, halfs, halfs)
+        py5.line(halfs, + halfs, 0, 0)
+        py5.line(0, 0, -halfs, + halfs)
+        py5.pop_matrix()
+
+player = Player(250, 400, 50, 80)
+player2 = Player(50, 50, 100, 150)
+
+def key_pressed():
+    global player
+
+    fx = math.sin(player.rot)
+    fy = - math.cos(player.rot)
+
+    if py5.key == 'a':
+        player.rot -= 0.1
+    if py5.key == 'd':
+        player.rot += 0.1
+    if py5.key == 's':
+        player.y =+ 1
+    if py5.key == 'w':
+        player.y = player.y + fy
+        player.x = player.x + fx
+
+def setup():
+    py5.size(500,500)
+    py5.color_mode(py5.HSB)
+
+def draw():
+    py5.background(0)
+    player.render()
+    player2.render()
+
+py5.run_sketch()
